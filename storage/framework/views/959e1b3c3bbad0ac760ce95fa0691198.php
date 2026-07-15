@@ -1,0 +1,1 @@
+<?php echo $__env->make('crud::columns.text', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?><?php /**PATH C:\rstoresV1R\busflow\resources\views\vendor\backpack\crud\columns\hidden.blade.php ENDPATH**/ ?>

@@ -1,0 +1,28 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('driver_documents', function (Blueprint $table) {
+            $table->uuid('id')->primary();
+            $table->uuid('driver_id');
+            $table->enum('type', ['license', 'medical_cert', 'training_cert', 'police_clearance']);
+            $table->text('file_url');
+            $table->date('expiry_date')->nullable();
+            $table->timestamps();
+
+            $table->foreign('driver_id')->references('id')->on('drivers')->onDelete('cascade');
+            $table->index('expiry_date');
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('driver_documents');
+    }
+};

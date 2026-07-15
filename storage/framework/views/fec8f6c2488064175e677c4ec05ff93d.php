@@ -1,0 +1,11 @@
+<?php $__env->startSection('title', 'Customer Search'); ?>
+
+<?php $__env->startSection('content'); ?>
+<div class="page-header d-print-none"><div class="container-xl"><div class="row g-2 align-items-center"><div class="col"><div class="page-pretitle">Front desk</div><h2 class="page-title">Customer Service Search</h2></div></div></div></div>
+<div class="page-body"><div class="container-xl">
+    <form class="card mb-3"><div class="card-body row g-2"><div class="col"><input name="q" class="form-control form-control-lg" value="<?php echo e(request('q')); ?>" placeholder="Tracking number, barcode, phone, shipper or consignee"></div><div class="col-auto"><button class="btn btn-primary btn-lg">Search</button></div></div></form>
+    <div class="card"><div class="table-responsive"><table class="table table-vcenter card-table"><thead><tr><th>Tracking</th><th>Route</th><th>Customer</th><th>Status</th><th></th></tr></thead><tbody><?php $__empty_1 = true; $__currentLoopData = $results; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $waybill): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?><tr><td><?php echo e($waybill->tracking_number); ?></td><td><?php echo e($waybill->origin_location); ?> to <?php echo e($waybill->destination_location); ?></td><td><?php echo e($waybill->shipper_name); ?><br><span class="text-secondary"><?php echo e($waybill->consignee_name); ?></span></td><td><span class="badge bg-<?php echo e($waybill->status_badge); ?>-lt"><?php echo e(str_replace('_', ' ', $waybill->status)); ?></span></td><td><a href="<?php echo e(route('front-desk.waybills.show', $waybill)); ?>" class="btn btn-sm">Open</a></td></tr><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_1): ?><tr><td colspan="5" class="text-center text-secondary py-4">Enter a search term to find a waybill.</td></tr><?php endif; ?></tbody></table></div></div>
+</div></div>
+<?php $__env->stopSection(); ?>
+
+<?php echo $__env->make('layouts.tabler', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?><?php /**PATH C:\rstoresV1R\busflow\resources\views\company\front-desk\search.blade.php ENDPATH**/ ?>

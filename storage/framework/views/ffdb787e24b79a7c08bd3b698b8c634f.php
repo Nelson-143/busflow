@@ -1,0 +1,1 @@
+<?php /**PATH C:\rstoresV1R\busflow\resources\views\livewire\tables\stock-transfertable.blade.php ENDPATH**/ ?>

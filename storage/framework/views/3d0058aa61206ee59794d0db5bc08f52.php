@@ -1,0 +1,1 @@
+<?php /**PATH C:\rstoresV1R\busflow\resources\views\layouts\app.blade.php ENDPATH**/ ?>

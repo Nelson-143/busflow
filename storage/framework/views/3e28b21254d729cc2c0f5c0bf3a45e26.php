@@ -1,0 +1,2 @@
+<?php echo e(trans('backpack::base.click_here_to_reset')); ?>: <a href="<?php echo e($link = backpack_url('password/reset', $token).'?email='.urlencode($user->getEmailForPasswordReset())); ?>"> <?php echo e($link); ?> </a>
+<?php /**PATH C:\rstoresV1R\busflow\vendor\backpack\theme-tabler\resources\views\auth\emails\password.blade.php ENDPATH**/ ?>

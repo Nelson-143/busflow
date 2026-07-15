@@ -1,0 +1,1 @@
+<?php echo $__env->make('crud::columns.select', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?><?php /**PATH C:\rstoresV1R\busflow\resources\views\vendor\backpack\crud\columns\checklist.blade.php ENDPATH**/ ?>

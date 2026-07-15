@@ -1,0 +1,18 @@
+<?php $__env->startSection('title', 'Waybills'); ?>
+
+<?php $__env->startSection('content'); ?>
+<div class="page-header d-print-none"><div class="container-xl"><div class="row g-2 align-items-center"><div class="col"><div class="page-pretitle">Front desk</div><h2 class="page-title">Waybills</h2></div><div class="col-auto"><a href="<?php echo e(route('front-desk.waybills.create')); ?>" class="btn btn-primary">New waybill</a></div></div></div></div>
+<div class="page-body"><div class="container-xl">
+    <?php echo $__env->make('company.front-desk.partials.flash', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?>
+    <form class="card mb-3"><div class="card-body row g-2"><div class="col-md"><input name="search" class="form-control" value="<?php echo e(request('search')); ?>" placeholder="Tracking, barcode, phone, customer"></div><div class="col-md-3"><select name="status" class="form-select"><option value="">All statuses</option><?php $__currentLoopData = ['received','manifested','dispatched','in_transit','arrived','out_for_delivery','delivered','unclaimed','reminded','escalated','return_initiated','returned','abandoned','cancelled']; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $status): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?><option value="<?php echo e($status); ?>" <?php if(request('status') === $status): echo 'selected'; endif; ?>><?php echo e(ucwords(str_replace('_', ' ', $status))); ?></option><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?></select></div><div class="col-auto"><button class="btn">Search</button></div></div></form>
+    <div class="card"><div class="table-responsive"><table class="table table-vcenter card-table"><thead><tr><th>Tracking</th><th>Route</th><th>People</th><th>Payment</th><th>Status</th><th></th></tr></thead><tbody>
+        <?php $__empty_1 = true; $__currentLoopData = $waybills; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $waybill): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?>
+            <tr><td><div class="fw-semibold"><?php echo e($waybill->tracking_number); ?></div><div class="text-secondary"><?php echo e($waybill->barcode); ?></div></td><td><?php echo e($waybill->origin_location); ?><br><span class="text-secondary"><?php echo e($waybill->destination_location); ?></span></td><td><?php echo e($waybill->shipper_name); ?><br><span class="text-secondary"><?php echo e($waybill->consignee_name); ?></span></td><td><?php echo e($waybill->currency); ?> <?php echo e(number_format((float)$waybill->amount)); ?><br><span class="text-secondary"><?php echo e(str_replace('_', ' ', $waybill->payment_method)); ?></span></td><td><span class="badge bg-<?php echo e($waybill->status_badge); ?>-lt"><?php echo e(str_replace('_', ' ', $waybill->status)); ?></span></td><td><a class="btn btn-sm" href="<?php echo e(route('front-desk.waybills.show', $waybill)); ?>">Open</a></td></tr>
+        <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_1): ?>
+            <tr><td colspan="6" class="text-center text-secondary py-4">No waybills found.</td></tr>
+        <?php endif; ?>
+    </tbody></table></div><div class="card-footer"><?php echo e($waybills->links()); ?></div></div>
+</div></div>
+<?php $__env->stopSection(); ?>
+
+<?php echo $__env->make('layouts.tabler', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?><?php /**PATH C:\rstoresV1R\busflow\resources\views\company\front-desk\waybills\index.blade.php ENDPATH**/ ?>

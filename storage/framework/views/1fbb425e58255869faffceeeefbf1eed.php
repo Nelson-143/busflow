@@ -1,0 +1,17 @@
+<?php $__env->startSection('title', 'Dispatcher Reports'); ?>
+
+<?php $__env->startSection('content'); ?>
+<div class="page-header d-print-none"><div class="container-xl"><div class="row g-2 align-items-center"><div class="col"><div class="page-pretitle">Dispatcher</div><h2 class="page-title">Operational Reports</h2></div></div></div></div>
+<div class="page-body"><div class="container-xl">
+    <div class="row row-cards">
+        <div class="col-sm-6 col-lg-3"><div class="card card-sm"><div class="card-body"><div class="subheader">Scheduled today</div><div class="h1"><?php echo e($scheduledToday); ?></div></div></div></div>
+        <div class="col-sm-6 col-lg-3"><div class="card card-sm"><div class="card-body"><div class="subheader">Completed today</div><div class="h1"><?php echo e($completedToday); ?></div></div></div></div>
+        <div class="col-sm-6 col-lg-3"><div class="card card-sm"><div class="card-body"><div class="subheader">Pending expenses</div><div class="h1"><?php echo e($pendingExpenses); ?></div></div></div></div>
+        <div class="col-sm-6 col-lg-3"><div class="card card-sm"><div class="card-body"><div class="subheader">Open statuses</div><div class="h1"><?php echo e($statusCounts->sum()); ?></div></div></div></div>
+        <div class="col-lg-6"><div class="card"><div class="card-header"><h3 class="card-title">Trip Status Breakdown</h3></div><div class="card-body"><?php $__empty_1 = true; $__currentLoopData = $statusCounts; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $status => $total): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?><div class="mb-3"><div class="d-flex justify-content-between"><span><?php echo e(str_replace('_', ' ', ucfirst($status))); ?></span><span><?php echo e($total); ?></span></div><div class="progress"><div class="progress-bar" style="width: <?php echo e(max(5, ($total / max(1, $statusCounts->sum())) * 100)); ?>%"></div></div></div><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_1): ?><div class="text-secondary">No trips recorded.</div><?php endif; ?></div></div></div>
+        <div class="col-lg-6"><div class="card"><div class="card-header"><h3 class="card-title">Fuel Efficiency Watch</h3></div><div class="table-responsive"><table class="table card-table"><thead><tr><th>Truck</th><th>Trip</th><th>Km/L</th></tr></thead><tbody><?php $__empty_1 = true; $__currentLoopData = $fuelTrips; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $trip): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?><tr><td><?php echo e($trip->vehicle?->registration_number); ?></td><td><?php echo e($trip->trip_number); ?></td><td><?php echo e($trip->actual_distance_km && $trip->fuel_consumed_liters ? number_format((float) $trip->actual_distance_km / max(1, (float) $trip->fuel_consumed_liters), 2) : 'Pending'); ?></td></tr><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_1): ?><tr><td colspan="3" class="text-secondary text-center py-4">No fuel data yet.</td></tr><?php endif; ?></tbody></table></div></div></div>
+    </div>
+</div></div>
+<?php $__env->stopSection(); ?>
+
+<?php echo $__env->make('layouts.tabler', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?><?php /**PATH C:\rstoresV1R\busflow\resources\views\company\dispatcher\reports.blade.php ENDPATH**/ ?>

@@ -1,0 +1,2 @@
+<li <?php echo e($attributes->merge(['class' => 'nav-separator'])); ?>><?php echo e($title); ?></li>
+<?php /**PATH C:\rstoresV1R\busflow\resources\views\vendor\backpack\ui\components\menu-separator.blade.php ENDPATH**/ ?>

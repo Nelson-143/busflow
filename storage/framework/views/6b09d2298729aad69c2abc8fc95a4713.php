@@ -1,0 +1,1 @@
+<img src="<?php echo e($path); ?>" <?php echo count($attributes) ? $column->arrayToAttributes($attributes) : ''; ?> /><?php /**PATH C:\rstoresV1R\busflow\resources\views\vendor\livewire-tables\includes\columns\image.blade.php ENDPATH**/ ?>

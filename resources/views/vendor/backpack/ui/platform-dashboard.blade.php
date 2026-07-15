@@ -1,0 +1,196 @@
+@php
+    $planLabels = collect($plans ?? [])->keys();
+    $planTotal = max(array_sum($plans ?? []), 1);
+    $growthMax = max($growth['values'] ?? [1]);
+@endphp
+
+<div class="container-fluid">
+    <div class="row mb-3">
+        <div class="col">
+            <h2 class="mb-1">TruckFlow Platform Overview</h2>
+            <div class="text-muted">Developer-side control for tenants, subscriptions, access, and system health.</div>
+        </div>
+        <div class="col-auto">
+            <a href="{{ backpack_url('tenant/create') }}" class="btn btn-primary">
+                <i class="la la-plus"></i> Add Tenant
+            </a>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-sm-6 col-xl-2 mb-3">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="text-muted text-uppercase small">Tenants</div>
+                    <div class="h2 mb-0">{{ number_format($platform['total_tenants'] ?? 0) }}</div>
+                    <div class="small text-success">{{ number_format($platform['active_tenants'] ?? 0) }} active</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-xl-2 mb-3">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="text-muted text-uppercase small">Trial Tenants</div>
+                    <div class="h2 mb-0">{{ number_format($platform['trial_tenants'] ?? 0) }}</div>
+                    <div class="small text-muted">First 14 days</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-xl-2 mb-3">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="text-muted text-uppercase small">Users</div>
+                    <div class="h2 mb-0">{{ number_format($platform['total_users'] ?? 0) }}</div>
+                    <div class="small text-muted">Across all tenants</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-xl-2 mb-3">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="text-muted text-uppercase small">Vehicles</div>
+                    <div class="h2 mb-0">{{ number_format($platform['total_vehicles'] ?? 0) }}</div>
+                    <div class="small text-muted">Platform usage</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-xl-4 mb-3">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="text-muted text-uppercase small">Estimated MRR</div>
+                    <div class="h2 mb-0">TZS {{ number_format($platform['mrr'] ?? 0) }}</div>
+                    <div class="small text-muted">Based on active subscription plans only.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-7 mb-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-white">
+                    <strong>Platform Growth</strong>
+                </div>
+                <div class="card-body">
+                    @foreach(($growth['labels'] ?? []) as $index => $label)
+                        @php
+                            $value = $growth['values'][$index] ?? 0;
+                            $width = ($value / max($growthMax, 1)) * 100;
+                        @endphp
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between small mb-1">
+                                <span>{{ $label }}</span>
+                                <span>{{ $value }} tenant{{ $value === 1 ? '' : 's' }}</span>
+                            </div>
+                            <div class="progress" style="height: 10px;">
+                                <div class="progress-bar" style="width: {{ $width }}%"></div>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-5 mb-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-white">
+                    <strong>Revenue by Plan</strong>
+                </div>
+                <div class="card-body">
+                    @forelse($plans ?? [] as $plan => $count)
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between small mb-1">
+                                <span class="text-capitalize">{{ str_replace('_', ' ', $plan) }}</span>
+                                <span>{{ $count }}</span>
+                            </div>
+                            <div class="progress" style="height: 10px;">
+                                <div class="progress-bar bg-success" style="width: {{ ($count / $planTotal) * 100 }}%"></div>
+                            </div>
+                        </div>
+                    @empty
+                        <div class="text-muted">No subscription data yet.</div>
+                    @endforelse
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-7 mb-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-white d-flex justify-content-between">
+                    <strong>Expiring Subscriptions</strong>
+                    <a href="{{ backpack_url('tenant') }}" class="small">Open tenants</a>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead>
+                            <tr>
+                                <th>Company</th>
+                                <th>Plan</th>
+                                <th>Subdomain</th>
+                                <th class="text-right">Expiry</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @forelse($expiringTenants as $tenant)
+                                <tr>
+                                    <td>{{ $tenant->name }}</td>
+                                    <td><span class="badge badge-primary text-capitalize">{{ $tenant->subscription_plan }}</span></td>
+                                    <td>{{ $tenant->slug }}</td>
+                                    <td class="text-right">{{ $tenant->subscription_expires_at?->format('M d, Y') }}</td>
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="4" class="text-center text-muted py-4">No subscriptions expiring in the next 30 days.</td>
+                                </tr>
+                            @endforelse
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-5 mb-3" id="system">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-white d-flex justify-content-between">
+                    <strong>System Health</strong>
+                    <a href="{{ route('admin.clear.cache') }}" class="btn btn-sm btn-outline-primary">
+                        Clear Cache
+                    </a>
+                </div>
+                <div class="card-body">
+                    @foreach($system ?? [] as $label => $value)
+                        <div class="d-flex justify-content-between border-bottom py-2">
+                            <span class="text-muted">{{ \Illuminate\Support\Str::headline($label) }}</span>
+                            <strong>{{ $value }}</strong>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row" id="support">
+        <div class="col-md-6 mb-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-white">
+                    <strong>Support Desk</strong>
+                </div>
+                <div class="card-body">
+                    <div class="text-muted">Support tickets, impersonation logs, and internal notes will live here in the next cycle.</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 mb-3" id="reports">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-white">
+                    <strong>Platform Reports</strong>
+                </div>
+                <div class="card-body">
+                    <div class="text-muted">Platform revenue, tenant activity, and system health exports will live here. Tenant business finance and trip details stay inside the tenant portal.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

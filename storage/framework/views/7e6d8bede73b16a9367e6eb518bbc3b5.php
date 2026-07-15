@@ -1,0 +1,1 @@
+<?php /**PATH C:\rstoresV1R\busflow\resources\views\vendor\livewire-tables\stubs\custom.blade.php ENDPATH**/ ?>

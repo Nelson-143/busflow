@@ -1,0 +1,1 @@
+</<?php echo e($widget['wrapper']['element'] ?? 'div'); ?>><?php /**PATH C:\rstoresV1R\busflow\resources\views\vendor\backpack\ui\widgets\inc\wrapper_end.blade.php ENDPATH**/ ?>
